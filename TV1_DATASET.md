@@ -103,3 +103,32 @@ Chú thích hình gợi ý: *Pipeline phân loại bốn loại phương tiện 
 
 - Thêm [reports/chapter_2_part1.md](reports/chapter_2_part1.md) về biểu diễn RGB, nội suy khi resize, Gaussian Blur, CLAHE, Canny và cơ sở của tăng cường dữ liệu. Công thức, tham số và cách áp dụng riêng cho train được đối chiếu với `src/preprocessing.py`.
 - Chèn bốn hình tiền xử lý (Hình 2.1–2.4) và bốn hình tăng cường (Hình 2.5–2.8), giữ đường dẫn tương đối đến các ảnh đã tạo. Ghi mã ảnh, nguồn MIO-TCD và giấy phép. Số trích dẫn IEEE được đánh trong phạm vi phần này để ghép với phần còn lại của báo cáo.
+
+## 11/12/2026 — Kiểm tra độ bền vững trên tập test
+
+- Thêm [src/evaluate_robustness.py](src/evaluate_robustness.py). Script đọc đúng 600 mẫu `test` từ `data/splits.csv`. Mỗi kịch bản được tạo độc lập từ ảnh RGB gốc ở kích thước nguồn và xử lý trong bộ nhớ. Bộ sinh nhiễu Gaussian dùng seed 42 theo mặc định, với thứ tự mẫu cố định theo đường dẫn.
+- Chạy một lượt ảnh sạch làm mốc và bảy kịch bản biến đổi. Khi có hàm dự đoán, tất cả kịch bản đi qua cùng một hàm để dùng nhất quán resize và chuẩn hóa của mô hình đã huấn luyện. Hàm dự đoán nhận mảng RGB `uint8` kích thước gốc và trả về một trong bốn nhãn `motorcycle`, `car`, `truck`, `bus`.
+
+| Biến đổi | Mức kiểm tra |
+| --- | --- |
+| Độ sáng | Cộng −35 hoặc +35 mức cường độ, giới hạn về 0–255 |
+| Nhiễu Gaussian | Nhiễu cộng với trung bình 0 và độ lệch chuẩn 15 trên mỗi kênh |
+| Làm mờ Gaussian | Kernel 7 × 7, độ lệch chuẩn 1,8 |
+| Xoay nhẹ | Xoay quanh tâm −10° hoặc +10°, lấp mép bằng phản chiếu |
+| Giảm độ phân giải | Giảm một nửa chiều rộng và chiều cao rồi nội suy về kích thước ban đầu |
+
+Chạy từ thư mục gốc để kiểm tra các biến thể ảnh khi chưa có mô hình.
+
+```powershell
+python -m src.evaluate_robustness --check-only --seed 42
+```
+
+Khi nhóm có hàm dự đoán `predict_rgb` trong `src.predict`, có thể chạy lệnh dưới đây. Thay `src.predict:predict_rgb` bằng đường dẫn hàm thực tế nếu nhóm dùng tên khác.
+
+```powershell
+python -m src.evaluate_robustness --predictor src.predict:predict_rgb --seed 42
+```
+
+Chế độ có mô hình xuất `results/robustness/metrics.csv` với accuracy, macro-F1 và mức giảm so với ảnh sạch theo điểm phần trăm. Accuracy và macro-F1 nằm trên thang 0–1. Giá trị mức giảm dương nghĩa là điểm thấp hơn mốc ảnh sạch.
+
+Đã chạy `--check-only` trên 600 ảnh cho cả tám điều kiện và đối chiếu SHA-256 của từng tệp ảnh gốc trước và sau. Đã kiểm tra phép tính chỉ số và định dạng CSV bằng một hàm dự đoán thử trong thư mục tạm. Repo hiện chưa có mô hình đã huấn luyện, nên chưa có số liệu độ bền vững của mô hình để đưa vào báo cáo.
