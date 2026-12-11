@@ -145,3 +145,8 @@ Tạo bốn bảng ảnh PNG trong `results/robustness/`, mỗi lớp một mẫ
 | Xe buýt | `00498864` | 527 × 425 | [bus-00498864.png](results/robustness/bus-00498864.png) |
 
 Nguồn ảnh là [MIO-TCD Classification](https://tcd.miovision.com/challenge/dataset.html) của [Luo và cộng sự](https://doi.org/10.1109/TIP.2018.2848705). Các hình minh họa được chia sẻ theo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Đã kiểm tra đủ tám ô trên mỗi bảng ảnh và xác nhận SHA-256 của cả 600 tệp ảnh test gốc khớp trước và sau khi tạo hình.
+
+### Viết mục đánh giá độ bền cho Chương 5
+
+- Thêm [reports/chapter_5_robustness.md](reports/chapter_5_robustness.md) để ghép vào Chương 5. Mục TN06 trình bày thiết lập trên 600 ảnh test, tám kịch bản kể cả ảnh sạch, công thức so sánh accuracy và macro-F1, cùng bốn hình trước/sau đã tạo.
+- Để trống toàn bộ ô điểm mô hình và mức giảm. Sau khi TV2 bàn giao mô hình, dùng `results/robustness/metrics.csv` để điền bảng và phân tích các kịch bản có mức giảm lớn.
