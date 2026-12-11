@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+
+# Dữ liệu ảnh và trọng số huấn luyện lưu cục bộ
+/data/raw/
+/data/processed/
+/models/**/*.keras
+/models/**/*.pt
