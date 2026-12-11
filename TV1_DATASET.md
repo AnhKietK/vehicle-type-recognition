@@ -36,3 +36,25 @@ python src/prepare_dataset.py --per-class 1000 --seed 42
 
 - SHA-256 của gói nguồn: `0cf70c660f399aef05d069d9c993e2e3f89e887c823c781d3064fee3b2e6979c`
 - SHA-256 của `data/splits.csv`: `a841c2c5922a1ddb82f96fd5aca5b9a5d1f7179782ce5a58df4a9f647b911ebb`
+
+## 11/12/2026 — Tiền xử lý và minh họa trước/sau
+
+- Thêm `src/preprocessing.py` để đọc ảnh bằng OpenCV, chuyển BGR sang RGB `uint8` và resize trực tiếp về 224 × 224. Resize dùng `INTER_AREA` khi thu nhỏ cả hai chiều và `INTER_LINEAR` khi có chiều cần phóng lớn. Ảnh có thể đổi tỷ lệ khung hình khi đưa về hình vuông.
+- Gaussian Blur dùng kernel 5 × 5 để làm mượt. CLAHE cân bằng tương phản cục bộ trên kênh sáng L của LAB với `clipLimit=2.0` và lưới 8 × 8. Canny chạy trên ảnh xám với hai ngưỡng 50 và 150, xuất ảnh biên một kênh để minh họa.
+- Mỗi ảnh minh họa có năm ô gồm ảnh gốc, ảnh RGB đã resize và ba kết quả xử lý riêng từ cùng ảnh đã resize. Bốn mẫu được chọn thủ công từ tập `train`, mỗi lớp một ảnh.
+
+| Lớp | ID ảnh gốc | Ảnh minh họa |
+| --- | --- | --- |
+| Xe máy | `00045294` | [motorcycle-00045294.png](results/preprocessing/motorcycle-00045294.png) |
+| Ô tô | `00022041` | [car-00022041.png](results/preprocessing/car-00022041.png) |
+| Xe tải | `00093010` | [truck-00093010.png](results/preprocessing/truck-00093010.png) |
+| Xe buýt | `00336878` | [bus-00336878.png](results/preprocessing/bus-00336878.png) |
+
+Các ảnh minh họa được tạo từ [MIO-TCD Classification](https://tcd.miovision.com/challenge/dataset.html) của [Luo và cộng sự](https://doi.org/10.1109/TIP.2018.2848705) và chia sẻ theo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Để tạo lại một hình từ thư mục gốc repo, chạy với Python có OpenCV và Pillow. Lần chạy này dùng Python 3.12, OpenCV 5.0.0 và Pillow 13.0.0.
+
+```powershell
+python -m pip install opencv-python Pillow
+python src/preprocessing.py data/processed/mio-tcd/car/00022041.jpg --output results/preprocessing/car-00022041.png
+```
