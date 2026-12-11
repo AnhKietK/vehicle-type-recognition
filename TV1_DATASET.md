@@ -78,3 +78,11 @@ Mỗi hình minh họa dùng một ảnh train MIO-TCD như phần trên, với 
 ```powershell
 python src/preprocessing.py data/processed/mio-tcd/car/00022041.jpg --augmentation --seed 42 --output results/augmentation/car-00022041.png
 ```
+
+## 11/12/2026 — Sơ đồ pipeline cho báo cáo
+
+- Vẽ luồng từ ảnh JPG/PNG qua chuyển RGB, resize 224 × 224, tiền xử lý theo cấu hình, mô hình phân loại và kết quả dự đoán. Ô mô hình ghi các phương án theo kế hoạch của nhóm gồm HOG + SVM, CNN và MobileNetV2. Gaussian Blur và CLAHE là các lựa chọn thí nghiệm.
+- Thể hiện hai nhánh phụ của tiền xử lý. Canny xuất ảnh biên minh họa. Tăng cường dữ liệu chỉ áp dụng cho tập train.
+- Lưu [bản SVG](reports/figures/vehicle_classification_pipeline.svg) để chỉnh sửa và [bản PNG 3.600 × 1.425 px](reports/figures/vehicle_classification_pipeline.png) để chèn vào báo cáo. Sơ đồ do nhóm xây dựng dựa trên kế hoạch đồ án và module tiền xử lý TV1.
+
+Chú thích hình gợi ý: *Pipeline phân loại bốn loại phương tiện từ ảnh đầu vào.*

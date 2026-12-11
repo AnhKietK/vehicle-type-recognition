@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="475" viewBox="0 0 1200 475" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Pipeline phân loại phương tiện</title>
+  <desc id="figure-description">Ảnh đầu vào được đọc và chuyển sang RGB, resize, tiền xử lý theo cấu hình rồi đưa qua mô hình phân loại. Kết quả gồm nhãn dự đoán và độ tin cậy nếu có. Tăng cường dữ liệu chỉ dùng khi huấn luyện và Canny dùng để minh họa ảnh biên.</desc>
+  <rect x="0" y="0" width="1200" height="475" rx="0" fill="#ffffff"/>
+  <text x="600" y="58" fill="#17283c" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="700" text-anchor="middle">Pipeline phân loại phương tiện</text>
+  <polyline points="287,201 319,201" fill="none" stroke="#32556f" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="321,201 309,207 309,195" fill="#32556f"/>
+  <polyline points="583,201 615,201" fill="none" stroke="#32556f" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="617,201 605,207 605,195" fill="#32556f"/>
+  <polyline points="879,201 911,201" fill="none" stroke="#32556f" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="913,201 901,207 901,195" fill="#32556f"/>
+  <polyline points="452,292 452,326" fill="none" stroke="#58808a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <polyline points="452,326 370,326 370,351" fill="none" stroke="#58808a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <polygon points="370,353 364,341 376,341" fill="#58808a"/>
+  <polyline points="452,326 728,326 728,351" fill="none" stroke="#58808a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <polygon points="728,353 722,341 734,341" fill="#58808a"/>
+  <rect x="32" y="110" width="248" height="181" rx="12" fill="#f1f5fa" stroke="#b9c9d9" stroke-width="2"/>
+  <text x="49" y="149" fill="#17283c" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Ảnh đầu vào</text>
+  <text x="49" y="183" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Tệp ảnh JPG hoặc PNG</text>
+  <text x="49" y="209" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Một phương tiện chính</text>
+  <rect x="328" y="110" width="248" height="181" rx="12" fill="#f1f5fa" stroke="#b9c9d9" stroke-width="2"/>
+  <text x="345" y="149" fill="#17283c" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Tiền xử lý</text>
+  <text x="345" y="183" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Chuyển sang RGB</text>
+  <text x="345" y="209" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Resize 224 × 224</text>
+  <text x="345" y="235" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Gaussian Blur / CLAHE*</text>
+  <text x="345" y="261" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Chuẩn hóa theo cấu hình</text>
+  <rect x="624" y="110" width="248" height="181" rx="12" fill="#f1f5fa" stroke="#b9c9d9" stroke-width="2"/>
+  <text x="641" y="149" fill="#17283c" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Mô hình phân loại</text>
+  <text x="641" y="183" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">HOG + SVM, CNN</text>
+  <text x="641" y="209" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">hoặc MobileNetV2</text>
+  <rect x="920" y="110" width="248" height="181" rx="12" fill="#eaf6f4" stroke="#82b6af" stroke-width="2"/>
+  <text x="937" y="149" fill="#0e635e" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Kết quả</text>
+  <text x="937" y="183" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Xe máy, ô tô,</text>
+  <text x="937" y="209" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">xe tải hoặc xe buýt</text>
+  <text x="937" y="235" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Độ tin cậy nếu có</text>
+  <rect x="240" y="360" width="260" height="84" rx="11" fill="#f5f9fa" stroke="#a7c1c6" stroke-width="2"/>
+  <text x="370.0" y="394" fill="#0e635e" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Canny</text>
+  <text x="370.0" y="424" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Ảnh biên để minh họa</text>
+  <rect x="555" y="360" width="346" height="84" rx="11" fill="#f5f9fa" stroke="#a7c1c6" stroke-width="2"/>
+  <text x="728.0" y="394" fill="#0e635e" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Tăng cường dữ liệu</text>
+  <text x="728.0" y="424" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Chỉ áp dụng cho tập train</text>
+  <text x="34" y="465" fill="#34485e" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">* Gaussian Blur và CLAHE là các tùy chọn theo cấu hình thí nghiệm.</text>
+</svg>
