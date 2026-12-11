@@ -58,3 +58,23 @@ Các ảnh minh họa được tạo từ [MIO-TCD Classification](https://tcd.m
 python -m pip install opencv-python Pillow
 python src/preprocessing.py data/processed/mio-tcd/car/00022041.jpg --output results/preprocessing/car-00022041.png
 ```
+
+## 11/12/2026 — Augmentation cho tập train
+
+- Thêm `preprocess_for_split()` vào `src/preprocessing.py`. Khi dùng để huấn luyện, truyền `split=row["split"]` lấy từ `data/splits.csv`. Hàm resize RGB về 224 × 224 cho cả ba tập và chỉ sinh biến đổi ngẫu nhiên khi `split="train"`. Với baseline cần resize đơn thuần cho mọi tập, tiếp tục gọi `resize_rgb()`.
+- Các phép biến đổi train gồm lật ngang với xác suất 50%, xoay tối đa 10° mỗi hướng, scale 0,95–1,05, dịch tối đa 4% theo từng trục, thay đổi tương phản 0,90–1,10 và cộng độ sáng trong khoảng ±18 mức trên thang 0–255. Phép biến đổi hình học dùng phản chiếu để lấp vùng trống ở biên. Ảnh đầu ra vẫn là RGB `uint8` để mô hình chuẩn hóa theo cấu hình riêng.
+- Augmentation chạy khi đọc mẫu vào pipeline. Để tái lập chuỗi biến đổi lúc huấn luyện, khởi tạo `rng = np.random.default_rng(42)` một lần và truyền lại cùng bộ sinh qua các lần gọi. Lệnh tạo ảnh minh họa kiểm tra nhãn `train` trong manifest và từ chối ảnh `val` hoặc `test`.
+- Đã kiểm tra train có biến đổi và tái lập được với cùng seed. Đầu ra `val` và `test` giống ảnh resize từng pixel và không làm thay đổi trạng thái bộ sinh ngẫu nhiên.
+
+Mỗi hình minh họa dùng một ảnh train MIO-TCD như phần trên, với ảnh trước augmentation và ba biến thể sinh từ seed 42. Các ảnh minh họa dùng cùng giấy phép CC BY-NC-SA 4.0.
+
+| Lớp | ID ảnh gốc | Ảnh minh họa |
+| --- | --- | --- |
+| Xe máy | `00045294` | [motorcycle-00045294.png](results/augmentation/motorcycle-00045294.png) |
+| Ô tô | `00022041` | [car-00022041.png](results/augmentation/car-00022041.png) |
+| Xe tải | `00093010` | [truck-00093010.png](results/augmentation/truck-00093010.png) |
+| Xe buýt | `00336878` | [bus-00336878.png](results/augmentation/bus-00336878.png) |
+
+```powershell
+python src/preprocessing.py data/processed/mio-tcd/car/00022041.jpg --augmentation --seed 42 --output results/augmentation/car-00022041.png
+```
