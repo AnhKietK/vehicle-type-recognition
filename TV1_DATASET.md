@@ -86,3 +86,9 @@ python src/preprocessing.py data/processed/mio-tcd/car/00022041.jpg --augmentati
 - Lưu [bản SVG](reports/figures/vehicle_classification_pipeline.svg) để chỉnh sửa và [bản PNG 3.600 × 1.425 px](reports/figures/vehicle_classification_pipeline.png) để chèn vào báo cáo. Sơ đồ do nhóm xây dựng dựa trên kế hoạch đồ án và module tiền xử lý TV1.
 
 Chú thích hình gợi ý: *Pipeline phân loại bốn loại phương tiện từ ảnh đầu vào.*
+
+## 11/12/2026 — Thống kê phân bố theo lớp và tập
+
+- Đếm trực tiếp từng dòng của [data/splits.csv](data/splits.csv) theo cặp `label` và `split`. Xuất [results/dataset_statistics.csv](results/dataset_statistics.csv) với một dòng mỗi lớp và các cột `label`, `train`, `val`, `test`, `total`.
+- Đối chiếu đủ 4.000 đường dẫn ảnh duy nhất. Mỗi lớp có 700 ảnh train, 150 ảnh val và 150 ảnh test. Tổng theo tập lần lượt là 2.800, 600 và 600 ảnh. Số liệu đếm các ảnh trong manifest trước tăng cường dữ liệu.
+- Vẽ [biểu đồ cột nhóm](reports/figures/dataset_distribution.png) với số ảnh ghi trên từng cột. Bản PNG 300 dpi dùng để chèn vào báo cáo.

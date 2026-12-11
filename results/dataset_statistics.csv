@@ -1,0 +1,5 @@
+label,train,val,test,total
+motorcycle,700,150,150,1000
+car,700,150,150,1000
+truck,700,150,150,1000
+bus,700,150,150,1000
