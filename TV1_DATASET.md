@@ -132,3 +132,16 @@ python -m src.evaluate_robustness --predictor src.predict:predict_rgb --seed 42
 Chế độ có mô hình xuất `results/robustness/metrics.csv` với accuracy, macro-F1 và mức giảm so với ảnh sạch theo điểm phần trăm. Accuracy và macro-F1 nằm trên thang 0–1. Giá trị mức giảm dương nghĩa là điểm thấp hơn mốc ảnh sạch.
 
 Đã chạy `--check-only` trên 600 ảnh cho cả tám điều kiện và đối chiếu SHA-256 của từng tệp ảnh gốc trước và sau. Đã kiểm tra phép tính chỉ số và định dạng CSV bằng một hàm dự đoán thử trong thư mục tạm. Repo hiện chưa có mô hình đã huấn luyện, nên chưa có số liệu độ bền vững của mô hình để đưa vào báo cáo.
+
+### Minh họa các biến thể trên tập test
+
+Tạo bốn bảng ảnh PNG trong `results/robustness/`, mỗi lớp một mẫu lấy từ tập `test` trong `data/splits.csv`. Mỗi bảng đặt ảnh gốc cạnh bảy biến thể. Các phép biến đổi dùng trực tiếp hàm `variants()` trong script đánh giá với cùng tham số, seed nhiễu 42 và thứ tự duyệt như lượt đánh giá đầy đủ. Ảnh minh họa được căn vừa khung theo tỷ lệ ảnh gốc để các ô dễ so sánh.
+
+| Lớp | ID ảnh gốc | Kích thước gốc | Ảnh minh họa |
+| --- | --- | --- | --- |
+| Xe máy | `00283126` | 155 × 151 | [motorcycle-00283126.png](results/robustness/motorcycle-00283126.png) |
+| Ô tô | `00046366` | 277 × 221 | [car-00046366.png](results/robustness/car-00046366.png) |
+| Xe tải | `00062044` | 345 × 312 | [truck-00062044.png](results/robustness/truck-00062044.png) |
+| Xe buýt | `00498864` | 527 × 425 | [bus-00498864.png](results/robustness/bus-00498864.png) |
+
+Nguồn ảnh là [MIO-TCD Classification](https://tcd.miovision.com/challenge/dataset.html) của [Luo và cộng sự](https://doi.org/10.1109/TIP.2018.2848705). Các hình minh họa được chia sẻ theo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Đã kiểm tra đủ tám ô trên mỗi bảng ảnh và xác nhận SHA-256 của cả 600 tệp ảnh test gốc khớp trước và sau khi tạo hình.
