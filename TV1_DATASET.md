@@ -98,3 +98,8 @@ Chú thích hình gợi ý: *Pipeline phân loại bốn loại phương tiện 
 - Thêm [reports/chapter_3.md](reports/chapter_3.md) mô tả bài toán phân loại bốn lớp, nguồn và giấy phép MIO-TCD, ánh xạ nhãn, quy trình lọc ảnh và cách chia train/val/test với seed 42.
 - Chèn sơ đồ pipeline ở Hình 3.1 và biểu đồ phân bố ở Hình 3.2 bằng đường dẫn tương đối. Các bảng trong chương ghi số ảnh ứng viên, kết quả lọc và phân bố cuối cùng. Tài liệu nguồn được trích dẫn theo kiểu IEEE, với số trích dẫn trong phạm vi chương.
 - Đo kích thước của 4.000 tệp ảnh đã chọn trước resize. Trung vị chiều rộng là 128 pixel và trung vị chiều cao là 102 pixel. Có 3.442 ảnh có ít nhất một chiều nhỏ hơn 224 pixel.
+
+## 11/12/2026 — Viết phần 1 của Chương 2
+
+- Thêm [reports/chapter_2_part1.md](reports/chapter_2_part1.md) về biểu diễn RGB, nội suy khi resize, Gaussian Blur, CLAHE, Canny và cơ sở của tăng cường dữ liệu. Công thức, tham số và cách áp dụng riêng cho train được đối chiếu với `src/preprocessing.py`.
+- Chèn bốn hình tiền xử lý (Hình 2.1–2.4) và bốn hình tăng cường (Hình 2.5–2.8), giữ đường dẫn tương đối đến các ảnh đã tạo. Ghi mã ảnh, nguồn MIO-TCD và giấy phép. Số trích dẫn IEEE được đánh trong phạm vi phần này để ghép với phần còn lại của báo cáo.
