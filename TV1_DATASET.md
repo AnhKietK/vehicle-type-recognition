@@ -92,3 +92,9 @@ Chú thích hình gợi ý: *Pipeline phân loại bốn loại phương tiện 
 - Đếm trực tiếp từng dòng của [data/splits.csv](data/splits.csv) theo cặp `label` và `split`. Xuất [results/dataset_statistics.csv](results/dataset_statistics.csv) với một dòng mỗi lớp và các cột `label`, `train`, `val`, `test`, `total`.
 - Đối chiếu đủ 4.000 đường dẫn ảnh duy nhất. Mỗi lớp có 700 ảnh train, 150 ảnh val và 150 ảnh test. Tổng theo tập lần lượt là 2.800, 600 và 600 ảnh. Số liệu đếm các ảnh trong manifest trước tăng cường dữ liệu.
 - Vẽ [biểu đồ cột nhóm](reports/figures/dataset_distribution.png) với số ảnh ghi trên từng cột. Bản PNG 300 dpi dùng để chèn vào báo cáo.
+
+## 11/12/2026 — Viết Chương 3
+
+- Thêm [reports/chapter_3.md](reports/chapter_3.md) mô tả bài toán phân loại bốn lớp, nguồn và giấy phép MIO-TCD, ánh xạ nhãn, quy trình lọc ảnh và cách chia train/val/test với seed 42.
+- Chèn sơ đồ pipeline ở Hình 3.1 và biểu đồ phân bố ở Hình 3.2 bằng đường dẫn tương đối. Các bảng trong chương ghi số ảnh ứng viên, kết quả lọc và phân bố cuối cùng. Tài liệu nguồn được trích dẫn theo kiểu IEEE, với số trích dẫn trong phạm vi chương.
+- Đo kích thước của 4.000 tệp ảnh đã chọn trước resize. Trung vị chiều rộng là 128 pixel và trung vị chiều cao là 102 pixel. Có 3.442 ảnh có ít nhất một chiều nhỏ hơn 224 pixel.
